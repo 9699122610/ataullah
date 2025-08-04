@@ -1,0 +1,77 @@
+<!-- signup.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Sign Up - Stock4Students</title>
+  <style>
+    /* Same CSS as before */
+    body { font-family: Arial; background: #f0f4f8; margin: 0; }
+    header, footer { background: #0077b6; color: white; text-align: center; padding: 15px; }
+    main { display: flex; justify-content: center; align-items: center; padding: 40px; }
+    .signup-box { background: white; padding: 30px; border-radius: 10px; max-width: 500px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    form { display: flex; flex-direction: column; gap: 15px; }
+    input, button { padding: 12px; font-size: 16px; border-radius: 6px; }
+    button { background: #0077b6; color: white; border: none; cursor: pointer; }
+    .message { font-weight: bold; margin-top: 10px; }
+    .success { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Sign Up</h1>
+</header>
+
+<main>
+  <div class="signup-box">
+    <form id="signupForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+      <button type="submit">Create Account</button>
+      <div id="formMessage" class="message"></div>
+    </form>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 Stock4Students
+</footer>
+
+<script>
+  const form = document.getElementById("signupForm");
+  const message = document.getElementById("formMessage");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+      message.textContent = "❌ Passwords do not match";
+      message.className = "message error";
+      return;
+    }
+
+    // Save data to localStorage
+    const userData = { name, email, password };
+    localStorage.setItem("studentUser", JSON.stringify(userData));
+
+    message.textContent = "✅ Account created! Redirecting to login...";
+    message.className = "message success";
+
+    setTimeout(() => {
+      window.location.href = "login.html";
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>

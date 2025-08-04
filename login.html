@@ -1,0 +1,71 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Login - Stock4Students</title>
+  <style>
+    body { font-family: Arial; background: #f0f4f8; margin: 0; }
+    header, footer { background: #0077b6; color: white; text-align: center; padding: 15px; }
+    main { display: flex; justify-content: center; align-items: center; padding: 40px; }
+    .login-box { background: white; padding: 30px; border-radius: 10px; max-width: 500px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    form { display: flex; flex-direction: column; gap: 15px; }
+    input, button { padding: 12px; font-size: 16px; border-radius: 6px; }
+    button { background: #0077b6; color: white; border: none; cursor: pointer; }
+    .message { font-weight: bold; margin-top: 10px; }
+    .success { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Login</h1>
+<h2 style="color: #f0f4f8;"> <a href="ata.html">back</a></h2>
+</header>
+
+<main>
+  <div class="login-box">
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <div id="loginMessage" class="message"></div>
+    </form>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 Stock4Students
+</footer>
+
+<script>
+  const loginForm = document.getElementById("loginForm");
+  const loginMessage = document.getElementById("loginMessage");
+
+  loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    // Get stored data
+    const storedUser = JSON.parse(localStorage.getItem("studentUser"));
+
+    if (storedUser && storedUser.email === email && storedUser.password === password) {
+      loginMessage.textContent = "✅ Login successful! Redirecting...";
+      loginMessage.className = "message success";
+
+      setTimeout(() => {
+        window.location.href = "dashbord.html"; // next page
+      }, 2000);
+    } else {
+      loginMessage.textContent = "❌ Incorrect email or password";
+      loginMessage.className = "message error";
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Stock4Students</title>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f4f8;
+      color: #333;
+    }
+    header {
+      background-color: #0077b6;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .dashboard-box {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    .logout-btn {
+      padding: 10px 20px;
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 20px;
+    }
+    .logout-btn:hover {
+      background-color: #005f8a;
+    }
+    footer {
+      background-color: #023e8a;
+      color: white;
+      padding: 10px 0;
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dashboard</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="#" id="logoutLink">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="dashboard-box">
+      <h2 id="greeting"></h2>
+      <p>Welcome to your dashboard, where you can manage your stock market tools, view analysis, and more.</p>
+      <!-- Yahan aap additional dashboard features add kar sakte hain -->
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Stock4Students. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // LocalStorage se user data retrieve karna
+    const userData = JSON.parse(localStorage.getItem("studentUser"));
+    const greeting = document.getElementById("greeting");
+
+    // Agar user data na ho to login page pe redirect kar dein
+    if (!userData || !userData.name) {
+      window.location.href = "login.html";
+    } else {
+      greeting.textContent = "Welcome, " + userData.name + "!";
+    }
+
+    // Logout function
+    const logout = () => {
+      localStorage.removeItem("studentUser");
+      window.location.href = "login.html";
+    };
+
+    // Event listeners for logout button & link
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+    document.getElementById("logoutLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      logout();
+    });
+  </script>
+</body>
+</html>
